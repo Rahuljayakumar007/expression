@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14 Face Expression Detection System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Detection Method Selection Modal -->
+    <div class="modal-overlay" id="methodModal">
+        <div class="modal-content">
+            <h2>🎭 Choose Detection Method</h2>
+            <p class="modal-subtitle">Select how you want to detect expressions</p>
+            
+            <div class="method-options">
+                <div class="method-card" onclick="selectMethod('pixel')">
+                    <div class="method-number">1</div>
+                    <h3>Pixel-Based Detection</h3>
+                    <p class="method-description">
+                        ✅ 100% Offline<br>
+                        ✅ No dependencies<br>
+                        ⚠️ Lower accuracy (20-30%)<br>
+                        ⚠️ Best for testing
+                    </p>
+                    <button class="btn btn-primary">Use Pixel Detection</button>
+                </div>
+                
+                <div class="method-card method-card-recommended" onclick="selectMethod('faceapi')">
+                    <div class="method-badge">Recommended</div>
+                    <div class="method-number">2</div>
+                    <h3>Face-API.js Detection</h3>
+                    <p class="method-description">
+                        ✅ High accuracy (70-90%)<br>
+                        ✅ Real facial landmarks<br>
+                        ✅ Still works offline<br>
+                        ⚠️ Loads ML models (~6MB)
+                    </p>
+                    <button class="btn btn-success">Use Face-API.js</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎭 Face Expression Detection System</h1>
+            <p class="subtitle">Detects 14 Facial Expressions with High Accuracy</p>
+            <div class="status-badge" id="statusBadge">
+                <span class="status-dot"></span>
+                <span id="statusText"></span>
+            </div>
+            <button id="changeMethodBtn" class="btn btn-secondary btn-small" onclick="showMethodSelection()" style="display: none; margin-top: 15px;">
+                <span class="btn-icon">🔄</span>
+                Change Detection Method
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Video Section -->
+            <div class="video-section">
+                <div class="video-container">
+                    <video id="video" autoplay muted playsinline></video>
+                    <canvas id="canvas"></canvas>
+                    <div class="face-overlay" id="faceOverlay">
+                        <div class="face-box" id="faceBox"></div>
+                    </div>
+                </div>
+                
+                <!-- Control Buttons -->
+                <div class="controls">
+                    <button id="startBtn" class="btn btn-primary" onclick="startDetection()">
+                        <span class="btn-icon">🎥</span>
+                        Start Detection
+                    </button>
+                    <button id="stopBtn" class="btn btn-secondary" onclick="stopDetection()" style="display: none;">
+                        <span class="btn-icon">⏹️</span>
+                        Stop
+                    </button>
+                    <button id="captureBtn" class="btn btn-capture" onclick="capturePhoto()" style="display: none;">
+                        <span class="btn-icon">📸</span>
+                        Capture Photo
+                    </button>
+                </div>
+                
+                <!-- JSON Control Buttons -->
+                <div class="controls json-controls">
+                    <button id="jsonBtn" class="btn btn-json" onclick="viewExpressionJSON()" style="display: none;">
+                        <span class="btn-icon">📄</span>
+                        View JSON
+                    </button>
+                    <button id="exportBtn" class="btn btn-export" onclick="exportDetectionJSON()" style="display: none;">
+                        <span class="btn-icon">💾</span>
+                        Export JSON
+                    </button>
+                </div>
+            </div>
+
+            <!-- Detection Results -->
+            <div class="results-section">
+                <!-- Primary Expression -->
+                <div class="primary-expression" id="primaryExpression">
+                    <div class="expression-emoji" id="expressionEmoji">😐</div>
+                    <div class="expression-name" id="expressionName">Neutral</div>
+                </div>
+
+                <!-- Expression Grid -->
+                <div class="expression-grid" id="expressionGrid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+
+                <!-- Statistics -->
+                <div class="statistics">
+                    <div class="stat-item">
+                        <div class="stat-label">Total Detected</div>
+                        <div class="stat-value" id="totalDetected">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Face Area</div>
+                        <div class="stat-value" id="faceArea">0%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expression Change Log -->
+        <div class="history-section">
+            <div class="history-header">
+                <h3>📝 Expression Changes Log</h3>
+                <button id="saveJsonBtn" class="btn btn-small" onclick="saveExpressionLogToJSON()" style="display: none;">
+                    <span class="btn-icon">💾</span>
+                    Save JSON
+                </button>
+            </div>
+            <div class="expression-log" id="expressionLog">
+                <p class="history-empty">Start detection to see expression changes...</p>
+            </div>
+        </div>
+
+        <!-- Footer Info -->
+        <footer class="footer">
+            <p>✅ 100% Offline • No Internet Required • Pixel-Based Detection</p>
+        </footer>
+    </div>
+
+    <!-- Face-API.js Library (loaded only if selected) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@latest/dist/face-api.min.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+

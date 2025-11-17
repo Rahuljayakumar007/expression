@@ -1,0 +1,89 @@
+{
+  "expressions": [
+    {
+      "id": 1,
+      "name": "Happy",
+      "emoji": "😊",
+      "keywords": ["smile", "joy", "pleased"]
+    },
+    {
+      "id": 2,
+      "name": "Sad",
+      "emoji": "😢",
+      "keywords": ["down", "unhappy", "frown"]
+    },
+    {
+      "id": 3,
+      "name": "Surprised",
+      "emoji": "😮",
+      "keywords": ["shocked", "amazed", "astonished"]
+    },
+    {
+      "id": 4,
+      "name": "Angry",
+      "emoji": "😠",
+      "keywords": ["mad", "furious", "upset"]
+    },
+    {
+      "id": 5,
+      "name": "Thinking",
+      "emoji": "🤔",
+      "keywords": ["pondering", "contemplating", "considering"]
+    },
+    {
+      "id": 6,
+      "name": "Sleepy",
+      "emoji": "😴",
+      "keywords": ["tired", "drowsy", "exhausted"]
+    },
+    {
+      "id": 7,
+      "name": "Winking",
+      "emoji": "😉",
+      "keywords": ["playful", "flirty", "cheeky"]
+    },
+    {
+      "id": 8,
+      "name": "Laughing",
+      "emoji": "😂",
+      "keywords": ["laugh", "hilarious", "lol"]
+    },
+    {
+      "id": 9,
+      "name": "Excited",
+      "emoji": "🤩",
+      "keywords": ["thrilled", "enthusiastic", "amazed"]
+    },
+    {
+      "id": 10,
+      "name": "Worried",
+      "emoji": "😟",
+      "keywords": ["concerned", "anxious", "nervous"]
+    },
+    {
+      "id": 11,
+      "name": "Kiss",
+      "emoji": "😘",
+      "keywords": ["blow kiss", "love", "affection"]
+    },
+    {
+      "id": 12,
+      "name": "Thumbs Up",
+      "emoji": "👍",
+      "keywords": ["approve", "good", "agree"]
+    },
+    {
+      "id": 13,
+      "name": "Glasses",
+      "emoji": "😎",
+      "keywords": ["cool", "confident", "sunglasses"]
+    },
+    {
+      "id": 14,
+      "name": "Silence",
+      "emoji": "🤫",
+      "keywords": ["shh", "quiet", "secret"]
+    }
+  ]
+}
+
